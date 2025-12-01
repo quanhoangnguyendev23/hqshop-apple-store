@@ -1,0 +1,94 @@
+/* ===== CONTAINER TRANG ĐƠN HÀNG ===== */
+.admin-dashboard {
+  padding: 20px;
+  background-color: #1a1a1a; /* Dark */
+  color: #e5e7eb;
+  border-radius: 10px;
+}
+
+/* TITLE */
+.admin-dashboard h1 {
+  text-align: center;
+  margin-bottom: 25px;
+  color: #f3f4f6;
+}
+
+/* ===== GRID THỐNG KÊ ===== */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 15px;
+}
+
+.stat-box {
+  padding: 18px;
+  border-radius: 12px;
+  background: #242424;
+  border: 1px solid #333;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.35);
+  transition: 0.2s;
+}
+
+.stat-box:hover {
+  transform: translateY(-3px);
+}
+
+/* COLOR ACCENTS */
+.stat-box.blue { border-left: 6px solid #3b82f6; }
+.stat-box.green { border-left: 6px solid #10b981; }
+.stat-box.orange { border-left: 6px solid #f97316; }
+.stat-box.purple { border-left: 6px solid #8b5cf6; }
+.stat-box.yellow { border-left: 6px solid #eab308; }
+.stat-box.red { border-left: 6px solid #ef4444; }
+
+.stat-box h3 {
+  margin: 0;
+  font-size: 28px;
+  color: white;
+}
+
+.stat-box p {
+  margin-top: 4px;
+  font-size: 14px;
+  color: #cbd5e1;
+}
+
+/* ====== BẢNG 5 ĐƠN HÀNG ====== */
+
+.order-table {
+  width: 100%;
+  margin-top: 25px;
+  border-collapse: collapse;
+  background: #1f1f1f;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.order-table th {
+  background: #272727;
+  color: #f3f4f6;
+  padding: 12px;
+  font-size: 14px;
+  text-align: left;
+  border-bottom: 1px solid #333;
+}
+
+.order-table td {
+  padding: 10px;
+  border-bottom: 1px solid #2f2f2f;
+  font-size: 14px;
+  color: #d1d5db;
+}
+
+/* Hover row */
+.order-table tbody tr:hover {
+  background: #2d2d2d;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .stats-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}

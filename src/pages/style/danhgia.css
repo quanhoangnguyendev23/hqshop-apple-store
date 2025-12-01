@@ -1,0 +1,203 @@
+/* ====== Scope gốc cho trang đánh giá ====== */
+.rv .rv-wrap { max-width: 1000px; margin: 24px auto; padding: 0 12px; }
+
+/* ====== Header ====== */
+.rv .rv-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.rv .rv-title { margin: 0; font-size: 22px; }
+
+/* ====== Card ====== */
+.rv .rv-card {
+  background: #fff;
+  border: 1px solid #e9e9e9;
+  border-radius: 10px;
+  padding: 14px;
+  box-shadow: 0 2px 6px rgba(0,0,0,.04);
+}
+
+/* ====== Options (facets) ====== */
+.rv .rv-options {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 8px 12px;
+  align-items: center;
+  margin: 6px 0;
+}
+.rv .rv-options > span { color: #444; font-weight: 600; }
+.rv .rv-opt-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
+.rv .rv-opt-btn {
+  border: 1px solid #dcdcdc; background: #fff;
+  padding: 8px 12px; border-radius: 8px; cursor: pointer; font-size: 14px;
+  transition: border-color .15s ease, background .15s ease, color .15s ease;
+}
+.rv .rv-opt-btn:hover { border-color: #b9b9b9; background: #fafafa; }
+.rv .rv-opt-btn.active { border-color: #1a73e8; color: #1a73e8; background: #f2f7ff; font-weight: 600; }
+
+/* ====== Submit Button ====== */
+.rv .rv-submit-btn {
+  background: #1a73e8; color: #fff; border: none; height: 40px; padding: 0 16px;
+  border-radius: 10px; font-weight: 600; cursor: pointer;
+  transition: opacity .15s ease, transform .02s ease;
+}
+.rv .rv-submit-btn:hover { opacity: .92; }
+.rv .rv-submit-btn:active { transform: translateY(1px); }
+.rv .rv-submit-btn:disabled { background: #cfd8e3; cursor: not-allowed; }
+
+/* ====== Stars ====== */
+.rv .rv-stars { display: inline-flex; gap: 4px; vertical-align: middle; }
+.rv .rv-star-btn { border: none; background: transparent; cursor: pointer; padding: 0; line-height: 1; }
+
+/* ====== Summary ====== */
+.rv .rv-summary { display: flex; align-items: center; gap: 10px; }
+.rv .rv-avg { font-size: 32px; font-weight: 700; }
+.rv .rv-count { font-size: 13px; color: #666; }
+
+.rv .rv-bar {
+  display: grid; grid-template-columns: 60px 1fr 40px;
+  gap: 8px; align-items: center; margin: 6px 0;
+}
+.rv .rv-bar-label { color: #555; }
+.rv .rv-bar-track { background: #eee; height: 8px; border-radius: 4px; overflow: hidden; }
+.rv .rv-bar-fill { height: 100%; background: #f5a623; }
+
+/* ====== Form ====== */
+.rv .rv-form textarea {
+  width: 100%; resize: vertical; min-height: 90px;
+  border: 1px solid #dcdcdc; border-radius: 8px; padding: 10px 12px;
+}
+.rv .rv-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.rv .rv-login-hint { color: #777; }
+
+/* ====== List ====== */
+.rv .rv-list { list-style: none; padding: 0; margin: 0; }
+.rv .rv-item { padding: 10px 0; border-bottom: 1px solid #eee; }
+.rv .rv-item-head { display: flex; align-items: center; gap: 8px; }
+.rv .rv-item-time { color: #888; font-size: 12px; }
+.rv .rv-item-body { margin: 6px 0 0; white-space: pre-wrap; }
+.rv .rv-empty { color: #777; }
+
+/* ====== Paging ====== */
+.rv .rv-paging { margin-top: 10px; display: flex; gap: 6px; flex-wrap: wrap; }
+
+/* ====== Responsive ====== */
+@media (max-width: 640px) {
+  .rv .rv-options { grid-template-columns: 1fr; }
+  .rv .rv-header { flex-direction: column; align-items: flex-start; gap: 8px; }
+}
+
+/* ===================== DARK MODE ===================== */
+/* Theo system */
+@media (prefers-color-scheme: dark) {
+  body:not(.light) .rv .rv-card {
+    background: #0f172a;
+    border-color: #263041;
+    box-shadow: 0 2px 8px rgba(0,0,0,.35);
+  }
+
+  body:not(.light) .rv .rv-title,
+  body:not(.light) .rv .rv-options > span,
+  body:not(.light) .rv .rv-avg,
+  body:not(.light) .rv .rv-item-head strong {
+    color: #e2e8f0;
+  }
+
+  body:not(.light) .rv .rv-count,
+  body:not(.light) .rv .rv-item-time,
+  body:not(.light) .rv .rv-empty,
+  body:not(.light) .rv .rv-login-hint {
+    color: #94a3b8;
+  }
+
+  body:not(.light) .rv .rv-opt-btn {
+    background: #0b1220;
+    color: #cdd6e1;
+    border-color: #2b3a55;
+  }
+  body:not(.light) .rv .rv-opt-btn:hover {
+    background: #0e1628;
+    border-color: #3b4a66;
+  }
+  body:not(.light) .rv .rv-opt-btn.active {
+    border-color: #60a5fa;
+    color: #bfdbfe;
+    background: rgba(96,165,250,.12);
+  }
+
+  body:not(.light) .rv .rv-submit-btn {
+    background: #1a73e8;
+    color: #fff;
+  }
+  body:not(.light) .rv .rv-submit-btn:disabled {
+    background: #304056;
+    color: #9fb2cc;
+  }
+
+  body:not(.light) .rv .rv-star-btn svg path {
+    stroke: #f5a623;
+  }
+
+  body:not(.light) .rv .rv-bar-label { color: #b6c2d4; }
+  body:not(.light) .rv .rv-bar-track { background: #263041; }
+  body:not(.light) .rv .rv-bar-fill { background: #f5a623; }
+
+  body:not(.light) .rv .rv-form textarea {
+    background: #0b1220;
+    color: #e5e7eb;
+    border-color: #2b3a55;
+  }
+
+  body:not(.light) .rv .rv-item { border-bottom-color: #263041; }
+}
+
+/* Ép dark bằng class body.dark */
+body.dark .rv .rv-card {
+  background: #0f172a;
+  border-color: #263041;
+  box-shadow: 0 2px 8px rgba(0,0,0,.35);
+}
+body.dark .rv .rv-title,
+body.dark .rv .rv-options > span,
+body.dark .rv .rv-avg,
+body.dark .rv .rv-item-head strong { color: #e2e8f0; }
+
+body.dark .rv .rv-count,
+body.dark .rv .rv-item-time,
+body.dark .rv .rv-empty,
+body.dark .rv .rv-login-hint { color: #94a3b8; }
+
+body.dark .rv .rv-opt-btn {
+  background: #0b1220;
+  color: #cdd6e1;
+  border-color: #2b3a55;
+}
+body.dark .rv .rv-opt-btn:hover {
+  background: #0e1628;
+  border-color: #3b4a66;
+}
+body.dark .rv .rv-opt-btn.active {
+  border-color: #60a5fa;
+  color: #bfdbfe;
+  background: rgba(96,165,250,.12);
+}
+
+body.dark .rv .rv-submit-btn {
+  background: #1a73e8;
+  color: #fff;
+}
+body.dark .rv .rv-submit-btn:disabled {
+  background: #304056;
+  color: #9fb2cc;
+}
+
+body.dark .rv .rv-star-btn svg path { stroke: #f5a623; }
+
+body.dark .rv .rv-bar-label { color: #b6c2d4; }
+body.dark .rv .rv-bar-track { background: #263041; }
+body.dark .rv .rv-bar-fill { background: #f5a623; }
+
+body.dark .rv .rv-form textarea {
+  background: #0b1220;
+  color: #e5e7eb;
+  border-color: #2b3a55;
+}
+
+body.dark .rv .rv-item { border-bottom-color: #263041; }

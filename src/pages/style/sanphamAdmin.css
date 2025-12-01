@@ -1,0 +1,527 @@
+
+.admin-container {
+  color: #f1f5f9;
+  background: #0b1220;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+  min-height: 100vh;
+  padding: 20px;
+  animation: fadeIn 0.4s ease-in-out;
+}
+
+.bang-sanpham,
+.bang-quanly,
+.bang-bienthe {
+  width: 100%;
+  border-collapse: collapse;
+  background: rgba(15, 23, 42, 0.9);
+  color: #f1f5f9;
+  font-size: 14px;
+  border-radius: 14px;
+  overflow: hidden;
+  margin-top: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.bang-sanpham th,
+.bang-quanly th,
+.bang-bienthe th {
+  background: linear-gradient(90deg, #1e3a8a, #2563eb);
+  padding: 12px;
+  color: #f8fafc;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.bang-sanpham td,
+.bang-quanly td,
+.bang-bienthe td {
+  text-align: center;
+  padding: 10px;
+  border-bottom: 1px solid #1e293b;
+}
+
+
+/* ===============================
+🧩 CARD / KHỐI QUẢN LÝ
+=============================== */
+.admin-card,
+.loai-section,
+.giatri-section {
+  background: linear-gradient(145deg, #0f172a, #1e293b);
+  border-radius: 16px;
+  padding: 20px;
+  border: 1px solid rgba(59, 130, 246, 0.25);
+  box-shadow: 0 0 20px rgba(30, 41, 59, 0.4);
+  margin-top: 24px;
+}
+
+
+label {
+  font-weight: 600;
+  color: #93c5fd;
+  margin-bottom: 6px;
+  display: block;
+}
+select,
+input[type="text"],
+input[type="number"],
+textarea {
+  background: rgba(15, 23, 42, 0.8);
+  color: #f8fafc;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 14px;
+  width: 100%;
+}
+select:focus,
+input:focus,
+textarea:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 6px rgba(59, 130, 246, 0.4);
+  outline: none;
+}
+
+
+.them-form {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+  margin-bottom: 16px;
+}
+.them-form input {
+  flex: 1;
+}
+.input-inline {
+  width: 100%;
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  color: #f8fafc;
+  padding: 6px 10px;
+  font-size: 14px;
+}
+
+/* ===============================
+🎛️ NÚT HÀNH ĐỘNG (ĐỒNG BỘ APPLE TONE)
+=============================== */
+button,
+.btn-primary,
+.btn-success,
+.btn-view,
+.btn-danger,
+.btn-warning {
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  padding: 8px 14px;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: linear-gradient(90deg, #3b82f6, #2563eb);
+  color: #fff;
+}
+
+.btn-success {
+  background: linear-gradient(90deg, #22c55e, #15803d);
+  color: #fff;
+}
+
+.btn-view {
+  background: linear-gradient(90deg, #0ea5e9, #0284c7);
+  color: #fff;
+}
+
+.btn-warning {
+  background: linear-gradient(90deg, #facc15, #ca8a04);
+  color: #000;
+}
+
+
+.btn-danger {
+  background: linear-gradient(90deg, #ef4444, #b91c1c);
+  color: #fff;
+}
+
+
+.action-cell {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* ===============================
+🧱 MODAL
+=============================== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3000;
+  backdrop-filter: blur(4px);
+}
+.modal-content {
+  background: #1e293b;
+  border-radius: 16px;
+  padding: 24px;
+  width: 480px;
+  color: #f1f5f9;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+  animation: fadeIn 0.3s ease-out;
+}
+.modal-content h2 {
+  margin-top: 0;
+  text-align: center;
+  color: #3b82f6;
+}
+
+/* ===============================
+📷 ẢNH & PREVIEW
+=============================== */
+.preview-img {
+  display: block;
+  margin-top: 10px;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(59, 130, 246, 0.4);
+  max-width: 120px;
+  object-fit: cover;
+}
+
+/* ===============================
+📱 RESPONSIVE
+=============================== */
+@media (max-width: 768px) {
+  .modal-content {
+    width: 90%;
+    padding: 18px;
+  }
+
+  .bang-sanpham,
+  .bang-quanly,
+  .bang-bienthe {
+    font-size: 12px;
+  }
+
+  .action-cell {
+    flex-direction: column;
+  }
+}
+
+
+.form-bienthe {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-height: 75vh;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #3b82f6 #0f172a;
+  padding-right: 6px;
+}
+
+.form-bienthe::-webkit-scrollbar {
+  width: 6px;
+}
+.form-bienthe::-webkit-scrollbar-thumb {
+  background-color: #3b82f6;
+  border-radius: 4px;
+}
+.form-bienthe::-webkit-scrollbar-track {
+  background: #0f172a;
+}
+
+.chon-gia-tri {
+  background: rgba(15, 23, 42, 0.7);
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 14px;
+}
+.loai-label {
+  font-weight: 600;
+  color: #93c5fd;
+  margin-bottom: 6px;
+  display: block;
+}
+.radio-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.radio-option {
+  background: #0f172a;
+  border: 1px solid #334155;
+  padding: 6px 10px;
+  border-radius: 8px;
+  color: #f1f5f9;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.radio-option input {
+  margin-right: 6px;
+}
+
+/* --- INPUT GROUP --- */
+.input-section label {
+  font-weight: 600;
+  color: #93c5fd;
+  margin-top: 10px;
+}
+.input-section input[type="number"],
+.input-section input[type="file"] {
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid #334155;
+  border-radius: 8px;
+  color: #f1f5f9;
+  padding: 10px 12px;
+  margin-top: 4px;
+  width: 100%;
+}
+
+/* --- NÚT HÀNH ĐỘNG --- */
+.modal-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 16px;
+  gap: 10px;
+}
+.modal-actions button {
+  flex: 1;
+}
+
+/* --- STATUS TAGS --- */
+.status-active {
+  color: #22c55e;
+  font-weight: 600;
+}
+.status-hidden {
+  color: #ef4444;
+  font-weight: 600;
+}
+.dual-input {
+  display: flex;
+  gap: 10px;
+  margin-left: 25px;
+  margin-top: 6px;
+}
+
+.price-input,
+.stock-input {
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  color: #f8fafc;
+  padding: 6px 10px;
+  font-size: 13px;
+  width: 100px;
+}
+
+.stock-input {
+  width: 80px;
+}
+
+.price-input:focus,
+
+.bang-dungluong {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid #334155;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.bang-dungluong th,
+.bang-dungluong td {
+  padding: 8px 10px;
+  text-align: center;
+  border-bottom: 1px solid #334155;
+  color: #f1f5f9;
+}
+.bang-dungluong th {
+  background: #1e293b;
+  font-size: 13px;
+}
+.table-input {
+  width: 90%;
+  padding: 6px;
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 6px;
+  color: #f8fafc;
+  font-size: 13px;
+}
+.bang-dungluong {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid #334155;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+.bang-dungluong th,
+.bang-dungluong td {
+  padding: 8px 12px;
+  text-align: center;
+  border-bottom: 1px solid #334155;
+  color: #f1f5f9;
+  font-size: 13px;
+}
+
+.bang-dungluong th {
+  background: linear-gradient(90deg, #1e3a8a, #2563eb);
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+
+
+/* --- INPUT TRONG BẢNG --- */
+.table-input {
+  width: 90%;
+  padding: 6px 8px;
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 6px;
+  color: #f8fafc;
+  font-size: 13px;
+  text-align: center;
+}
+
+/* --- RADIO & CHECKBOX STYLE --- */
+.radio-option input[type="radio"],
+.bang-dungluong input[type="checkbox"] {
+  accent-color: #3b82f6;
+  cursor: pointer;
+}
+
+/* --- MODAL SCROLL UX --- */
+.modal-content {
+  max-height: 90vh;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #3b82f6 #0f172a;
+}
+
+.modal-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.modal-content::-webkit-scrollbar-thumb {
+  background-color: #3b82f6;
+  border-radius: 4px;
+}
+.gallery-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 12px;
+  width: 100%;
+}
+
+.gallery-item {
+  position: relative;
+}
+
+.gallery-item button.btn-danger.small {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  font-size: 12px;
+  padding: 4px 6px;
+  border-radius: 6px;
+}
+
+
+
+
+.upload-multi-form {
+  margin-top: 15px;
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.btn-close {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.modal-content.large {
+  width: 900px !important;
+  max-height: 90vh;
+  padding: 18px 24px;
+}
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.modal-header h2 {
+  font-size: 18px;
+  color: #3b82f6;
+}
+/* ===== FIX MODAL ẢNH BIẾN THỂ ===== */
+.modal-content.large {
+  width: 900px !important;
+  max-height: 90vh;
+  padding: 18px 24px;
+  background: #111827;
+  overflow-y: auto;
+  font-family: "Inter", sans-serif;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.gallery-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 14px;
+  width: 100%;
+}
+
+.gallery-item {
+  background: #1e293b;
+  border-radius: 10px;
+  padding: 6px;
+  border: 1px solid #334155;
+  position: relative;
+}
+
+.gallery-img {
+  width: 100%;
+  height: 130px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.gallery-item .btn-danger.small {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 50%;
+  background: #ef4444;
+  color: #fff;
+}

@@ -1,0 +1,343 @@
+:root {
+  --bg: #0b1220;
+  --text: #e6eaf2;
+  --muted: #9aa3b2;
+
+  --surface: #111827; /* card */
+  --stroke: #1f2937; /* viền */
+
+  --accent: #3b82f6; /* xanh Apple / btn / giá */
+  --brand: #3b82f6; 
+  --brand-ink: #ffffff;
+
+  --radius: 12px;
+  --shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+
+  --success: #22c55e;
+  --danger: #ef4444;
+  --warning: #f59e0b;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+}
+
+.home-banner {
+  position: relative;
+  width: 100%;
+  height: 420px;
+  margin: 30px auto 60px;
+  overflow: hidden;
+  border-radius: var(--radius);
+  max-width: 1200px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+.home-banner img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+}
+
+.home-banner img.active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.home-banner .dots {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+}
+
+.home-banner .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+}
+
+.home-banner .dot.active {
+  background: var(--accent);
+  transform: scale(1.3);
+}
+
+/* ===== CATEGORY BLOCK ===== */
+.category-block {
+  max-width: 1200px;
+  margin: 0 auto 100px;
+  text-align: center;
+}
+
+.category-title {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 24px;
+}
+
+.category-title i {
+  font-size: 1.8rem;
+}
+
+/* ===== PRODUCT GRID ===== */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 24px;
+  padding: 0 20px;
+}
+
+.pCard {
+  background: linear-gradient(180deg, var(--surface), #0b1220);
+  border: 1px solid var(--stroke);
+  border-radius: var(--radius);
+  padding: 16px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.pCard:hover {
+  box-shadow: 0 12px 40px rgba(59, 130, 246, 0.25);
+}
+
+.imgWrap {
+  height: 180px;
+  display: grid;
+  place-items: center;
+}
+
+.imgWrap img {
+  max-width: 100%;
+  max-height: 160px;
+  object-fit: contain;
+}
+
+
+.pName {
+  font-weight: 700;
+  font-size: 15px;
+  margin: 10px 0 6px;
+}
+
+.pDesc {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.pPrice {
+  color: var(--accent);
+  font-weight: 800;
+  font-size: 15px;
+}
+
+/* ===== VIEW MORE BUTTON ===== */
+.viewmore-wrap {
+  margin-top: 28px;
+  display: flex;
+  justify-content: center;
+}
+
+.btn-viewmore {
+  background: transparent;
+  border: 1px solid var(--brand);
+  color: var(--brand);
+  font-weight: 600;
+  font-size: 14px;
+  padding: 8px 18px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  letter-spacing: 0.3px;
+}
+
+.btn-viewmore:hover {
+  background: var(--brand);
+  color: #fff;
+  box-shadow: 0 0 12px rgba(59, 130, 246, 0.4);
+}
+
+.btn-viewmore::after {
+  content: "→";
+}
+
+.btn-viewmore:hover::after {
+  transform: translateX(4px);
+}
+
+footer {
+  background: #0d1425;
+  color: var(--muted);
+  padding: 50px 20px;
+  text-align: center;
+  border-top: 1px solid var(--stroke);
+}
+
+footer p {
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+@media (max-width: 1024px) {
+  .home-banner {
+    height: 340px;
+  }
+  .grid {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .home-banner {
+    height: 260px;
+  }
+  .category-title {
+    font-size: 1.5rem;
+  }
+  .btn-viewmore {
+    font-size: 13px;
+    padding: 6px 14px;
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* ===== CATEGORY CARDS SECTION ===== */
+.catSection {
+  margin: 28px auto 8px;
+  padding: 0 16px;
+  max-width: 1200px;
+}
+
+.catHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.catHeader h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.catAllBtn {
+  background: transparent;
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: transform .15s ease, background .15s ease;
+}
+.catAllBtn:hover { transform: translateY(-1px); background: rgba(0,0,0,0.04); }
+
+.catGrid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+}
+@media (max-width: 1100px) {
+  .catGrid { grid-template-columns: repeat(4, 1fr); }
+}
+@media (max-width: 768px) {
+  .catGrid { grid-template-columns: repeat(2, 1fr); }
+}
+
+.catCard {
+  background-color: skyblue;
+  opacity: 0.9;
+  position: relative;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+  border-radius: 16px;
+  padding: 10px;
+  cursor: pointer;
+  text-align: left;
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.catCard:hover {
+  transform: translateY(-2px);
+  border-color: rgba(0,0,0,0.12);
+  box-shadow: 0 10px 24px rgba(0,0,0,0.08);
+  opacity: 1;
+}
+
+.catThumb {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  overflow: hidden;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+}
+.catThumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.catInfo {
+  flex: 1;
+  min-width: 0;
+}
+.catName {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.catCount {
+  display: inline-block;
+  margin-top: 2px;
+  font-size: 0.85rem;
+  color: var(--muted, #6b7280);
+}
+
+.catChevron {
+  font-size: 1.25rem;
+  opacity: .5;
+}
+
+.catSkeletonRow {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+}
+.catSkeleton {
+  height: 78px;
+  border-radius: 16px;
+  background: linear-gradient(90deg, #eee 25%, #f7f7f7 37%, #eee 63%);
+  background-size: 400% 100%;
+  animation: shimmer 1.2s ease-in-out infinite;
+}

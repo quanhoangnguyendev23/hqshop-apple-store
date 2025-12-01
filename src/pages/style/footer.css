@@ -1,0 +1,188 @@
+/* ===========================
+   FOOTER STYLE (inspired by TopZone)
+   =========================== */
+.footer {
+  background-color: #000;
+  color: #aaa;
+  padding: 60px 0 20px;
+  font-family: "SF Pro Display", "Poppins", sans-serif;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 40px;
+  padding: 0 20px;
+}
+
+/* Logo HQApple */
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-logo img {
+  width: 35px;
+  filter: brightness(0) invert(1);
+}
+
+.footer-logo span {
+  color: #fff;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.footer-desc {
+  color: #aaa;
+  margin: 15px 0 25px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Liên kết và tiêu đề */
+.footer-col h4 {
+  color: #fff;
+  font-size: 16px;
+  margin-bottom: 16px;
+  font-weight: 600;
+}
+
+.footer-col ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-col ul li {
+  margin-bottom: 10px;
+}
+
+.footer-col ul li a {
+  color: #aaa;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.footer-col ul li a:hover {
+  color: #fff;
+}
+
+/* Liên hệ */
+.footer-col p {
+  font-size: 14px;
+  margin: 6px 0;
+}
+
+.footer-col i {
+  color: #0071e3;
+  margin-right: 8px;
+}
+
+/* Mạng xã hội */
+.social-icons {
+  display: flex;
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.social-icons a {
+  color: #fff;
+  font-size: 18px;
+  }
+
+.social-icons a:hover {
+  color: #0071e3;
+}
+
+/* Dòng cuối cùng */
+.footer-bottom {
+  text-align: center;
+  border-top: 1px solid #222;
+  margin-top: 40px;
+  padding-top: 18px;
+  font-size: 13px;
+  color: #777;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .footer-container {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .footer-logo {
+    justify-content: center;
+  }
+
+  .social-icons {
+    justify-content: center;
+  }
+}
+.footer {
+  position: relative;
+  background-image: url("../../../public/img/99e8d6526f09705b853091106ba1151a.jpg");
+  background-size: cover;         /* ảnh phủ toàn bộ */
+  background-position: center;    /* ảnh canh giữa */
+  background-repeat: no-repeat;
+  background-attachment: fixed;   
+  color: #ddd;
+  padding: 60px 0 20px;
+  font-family: "SF Pro Display", "Poppins", sans-serif;
+  z-index: 1;
+}
+
+/* Lớp phủ tối giúp chữ dễ đọc hơn */
+.footer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 0;
+}
+
+.footer * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Container nội dung footer */
+.footer-container {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 40px;
+  padding: 0 20px;
+}
+
+/* Logo, link, text giữ nguyên */
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.footer-logo span {
+  color: #fff;
+  font-size: 22px;
+  font-weight: 600;
+}
+.footer-col h4 {
+  color: #fff;
+  margin-bottom: 16px;
+}
+.footer-col ul li a:hover {
+  color: #fff;
+}
+
+/* Dòng cuối */
+.footer-bottom {
+  text-align: center;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  margin-top: 40px;
+  padding-top: 18px;
+  font-size: 13px;
+  color: #bbb;
+}

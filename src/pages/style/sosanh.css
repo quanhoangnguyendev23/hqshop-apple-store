@@ -1,0 +1,332 @@
+/* =========================
+   TOKENS (Dark Mode hoàn chỉnh)
+========================= */
+.compare-page {
+  --bg: #0b1220;
+  --ink: #e2e8f0;
+  --muted: #94a3b8;
+  --card: #111827;
+  --stroke: rgba(255,255,255,0.08);
+  --brand: #3b82f6;
+  --brand-soft: rgba(59,130,246,0.15);
+
+  --radius: 18px;
+  --space-2: .5rem;
+  --space-3: .75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --shadow-sm: 0 4px 20px rgba(0,0,0,.45);
+}
+
+/* Toàn nền trang so sánh */
+.compare-page {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+/* Chỉ container giữa giữ chiều rộng */
+.compare-page .container {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+/* =========================
+   TOPBAR
+========================= */
+.cmp-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius);
+  background: #0f172a;
+  border: 1px solid var(--stroke);
+  box-shadow: var(--shadow-sm);
+  gap: var(--space-4);
+  color: var(--ink);
+}
+
+.cmp-title h1 {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.cmp-title {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.cmp-pill {
+  padding: 3px 10px;
+  background: var(--brand-soft);
+  color: var(--brand);
+  border-radius: 999px;
+  font-size: .8rem;
+  border: 1px solid rgba(59,130,246,.35);
+}
+
+.cmp-actions {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.cmp-category-select {
+  padding: .45rem .8rem;
+  border-radius: 999px;
+  border: 1px solid var(--stroke);
+  background: #1e293b;
+  color: var(--ink);
+  font-size: .9rem;
+}
+
+.cmp-category-select:focus {
+  outline: none;
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px rgba(59,130,246,.35);
+}
+
+/* Ghost button */
+.btn.ghost {
+  padding: .45rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--brand);
+  cursor: pointer;
+  color: var(--brand);
+  font-size: .9rem;
+  background: transparent;
+}
+.btn.ghost:hover {
+  background: var(--brand);
+  color: white;
+}
+
+/* =========================
+   SLOT SELECT (3 sản phẩm)
+========================= */
+.slot-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin-top: var(--space-5);
+}
+
+.slot-card {
+  background: #111827;
+  padding: var(--space-4);
+  border-radius: var(--radius);
+  border: 1px solid var(--stroke);
+  box-shadow: var(--shadow-sm);
+  color: var(--ink);
+}
+
+.slot-card__select {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.slot-card__select select {
+  flex: 1;
+  padding: .5rem .75rem;
+  border-radius: 999px;
+  border: 1px solid var(--stroke);
+  background: #1e293b;
+  color: var(--ink);
+}
+.slot-card__select select:focus {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px rgba(59,130,246,.35);
+}
+
+.slot-card__clear {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid var(--stroke);
+  background: transparent;
+  color: #ef4444;
+  font-size: 18px;
+  cursor: pointer;
+  line-height: 1;
+}
+.slot-card__clear:hover {
+  background: rgba(248,113,113,.1);
+  color: #f87171;
+}
+
+/* =========================
+   APPLE-LIKE COMPARE TABLE
+========================= */
+.apple-compare {
+  margin-top: var(--space-4);
+  background: #0f172a;
+  border-radius: var(--radius);
+  border: 1px solid var(--stroke);
+  box-shadow: var(--shadow-sm);
+  overflow-x: auto;
+}
+
+.apple-compare__inner {
+  min-width: 860px;
+}
+
+/* Header row */
+.apple-compare__head {
+  display: grid;
+  gap: 0;
+  padding: 18px 24px 20px;
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  border-bottom: 1px solid var(--stroke);
+}
+
+.apple-compare__head-cell--feature {
+  align-self: flex-end;
+  font-size: .8rem;
+  letter-spacing: .08em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.apple-compare__head-cell--product {
+  padding-left: 24px;
+  text-align: center;
+  border-left: 1px solid rgba(255,255,255,.08);
+  color: var(--ink);
+}
+
+.apple-compare__thumb {
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 8px;
+  border-radius: 24px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.apple-compare__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.apple-compare__name {
+  font-weight: 600;
+  font-size: .98rem;
+  margin-bottom: 4px;
+  color: var(--ink);
+}
+
+.apple-compare__series {
+  display: inline-block;
+  font-size: .75rem;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: #1e2b44;
+  color: #60a5fa;
+  margin-bottom: 6px;
+}
+
+.apple-compare__price {
+  font-weight: 700;
+  color: var(--brand);
+  font-size: .95rem;
+  margin-bottom: 6px;
+}
+
+.apple-compare__highlights {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: .8rem;
+  color: var(--muted);
+}
+
+.apple-compare__colors {
+  display: flex;
+  flex-wrap: wrap;            /* tự xuống dòng nếu nhiều màu */
+  justify-content: center;    /* căn giữa dưới hình sản phẩm */
+  gap: 8px;                   /* khoảng cách vừa phải giữa các nút */
+  margin-top: 10px;
+  padding: 6px 10px;
+  border-radius: 999px;
+}
+.apple-compare__colors button:hover {
+  background: #111827;                        /* hơi sáng hơn nền */
+  border-color: var(--brand);                 /* viền xanh */
+  color: var(--ink);                          /* chữ sáng */
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.9);
+}
+
+.apple-compare__colors button.active {
+  background: var(--brand);                   /* xanh chủ đạo */
+  border-color: var(--brand);
+  color: #ffffff;
+  box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.8),
+              0 8px 24px rgba(15, 23, 42, 1);
+}
+
+.apple-compare__section-title {
+  padding: 14px 24px 6px;
+  font-size: .75rem;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--muted);
+  background: #111827;
+}
+
+/* Feature rows */
+.apple-compare__row {
+  display: grid;
+  padding: 10px 24px;
+  border-top: 1px solid var(--stroke);
+  align-items: stretch;
+  background: #0f172a;
+}
+
+.apple-compare__feature {
+  font-size: .9rem;
+  font-weight: 500;
+  color: var(--muted);
+  padding-right: 16px;
+  display: flex;
+  align-items: center;
+}
+
+.apple-compare__value {
+  font-size: .9rem;
+  padding: 4px 18px;
+  text-align: center;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Highlight dòng khác nhau */
+.apple-compare__row--diff {
+  background: rgba(59,130,246,.08);
+}
+
+/* =========================
+   MISC
+========================= */
+.empty-state {
+  text-align: center;
+  color: var(--muted);
+  padding: 3rem 0;
+  font-size: .95rem;
+}
+
+.error {
+  color: #f87171;
+  margin-top: var(--space-3);
+  font-size: .9rem;
+}

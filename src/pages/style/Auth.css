@@ -1,0 +1,117 @@
+/* Nền trang auth (không đụng body để tránh ảnh hưởng toàn site) */
+.auth-page{
+  min-height:100vh;
+  display:grid;
+  grid-template-columns:1fr;
+  align-items:center;
+  justify-items:center;
+  padding:32px 16px;
+  position:relative;
+  background:#0b1120 url("../../../../img/6d4235228de792d7434361198a4dfec3.jpg") center/cover no-repeat;
+}
+.auth-page::before{
+  content:"";
+  position:absolute; inset:0;
+  background:linear-gradient(180deg, rgba(0,0,0,.22), rgba(0,0,0,.5));
+  pointer-events:none;
+}
+
+@media (min-width:980px){
+  .auth-page{ grid-template-columns:1.1fr .9fr; column-gap:24px; padding:48px; }
+}
+
+/* Thanh “Quay về” */
+.auth-backbar{ width:100%; max-width:540px; margin-bottom:12px; z-index:1; }
+.auth-backbar .back-btn{
+  display:inline-flex; align-items:center; gap:8px;
+  background:transparent; border:none; color:#7cc0ff; font-weight:700; cursor:pointer;
+}
+
+/* Card */
+.auth-card{
+  position:relative; z-index:1;
+  width:100%; max-width:540px;
+  padding:26px 26px 28px;
+  border-radius:14px;
+  backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+  background:rgba(255,255,255,0.9);
+  box-shadow:0 20px 60px rgba(0,0,0,.35);
+}
+.auth-header{ text-align:center; margin-bottom:16px; }
+.auth-header h1{ margin:0 0 6px; font:800 28px/1.2 system-ui, sans-serif; color:#0f172a; }
+.auth-header p{ margin:0; color:#64748b; }
+
+/* Form */
+.auth-form{ display:flex; flex-direction:column; gap:14px; }
+.form-group{ display:flex; flex-direction:column; gap:6px; }
+.form-group label{ font:600 13.5px/1.2 system-ui, sans-serif; color:#334155; }
+
+.auth-form input{
+  width:100%; padding:12px 14px;
+  border:1px solid #d5d8dd; border-radius:10px;
+  transition:border-color .2s, box-shadow .2s, background .2s;
+}
+.auth-form input:focus{
+  border-color:#2f87ff;
+  box-shadow:0 0 0 3px rgba(47,135,255,.18);
+}
+
+/* Password + mắt */
+.password-field{ position:relative; }
+.password-field input{ padding-right:40px; }
+.pw-toggle{
+  position:absolute; right:10px; top:75%; transform:translateY(-50%);
+  border:0; background:transparent; font-size:18px; cursor:pointer; color:#8a94a6;
+}
+.pw-toggle:hover{ color:#5b6475; }
+.auth-error{
+  background:#ffe9e9; border:1px solid #ffc9c9; color:#b20000;
+  padding:10px 12px; border-radius:10px; font-size:13.5px; margin-bottom:12px;
+}
+
+.auth-actions{ margin-top:6px; }
+.submit-btn{
+  width:100%; padding:12px 14px; border:0; border-radius:12px;
+  font:800 16px/1 system-ui, sans-serif; color:#ffffff; background:#0b74ff;
+  cursor:pointer; transition:transform .02s, box-shadow .2s, background .2s;
+}
+.submit-btn:hover{ box-shadow:0 10px 24px rgba(11,116,255,.35); }
+.submit-btn:active{ transform:translateY(1px); }
+.submit-btn:disabled{ opacity:.7; cursor:not-allowed; }
+
+/* Links */
+.auth-legal{ margin-top:12px; text-align:center; color:#cbd5e1; font-size:14px; }
+.toggle-btn{ background:none; border:none; color:#7cc0ff; font-weight:700; cursor:pointer; }
+.toggle-btn:hover{ text-decoration:underline; }
+
+/* Aside (desktop) */
+.auth-aside{ display:none; }
+@media (min-width:980px){
+  .auth-aside{
+    display:block; position:relative; z-index:1; width:100%; max-width:560px;
+    border-radius:20px; padding:32px; color:#e2e8f0;
+    background:
+      radial-gradient(800px 280px at 90% 0%, rgba(47,135,255,.12), transparent 60%),
+      radial-gradient(600px 240px at 10% 100%, rgba(255,255,255,.06), transparent 60%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.04);
+  }
+  .auth-aside h2{ font:800 28px/1.2 system-ui, sans-serif; margin:0 0 10px; }
+  .auth-aside p{ color:#cbd5e1; }
+  .auth-aside .feature{ margin-top:18px; display:grid; grid-template-columns:28px 1fr; gap:12px; }
+  .auth-aside .feature i{ font-size:20px; color:#58a6ff; }
+}
+
+/* Dark mode (nếu dùng body.dark) */
+body.dark .auth-card{ background:rgba(15,18,32,0.72); color:#e7e8ee; border:1px solid rgba(255,255,255,.08); }
+body.dark .auth-header h1{ color:#ffffff; }
+body.dark .auth-form input{ background:rgba(255,255,255,.06); border-color:rgba(255,255,255,.15); color:#e7e8ee; }
+body.dark .auth-form input:focus{ border-color:#2f87ff; box-shadow:0 0 0 3px rgba(47,135,255,.18); }
+body.dark .pw-toggle{ color:#a6b0c5; }
+body.dark .submit-btn{ background:#2f87ff; }
+body.dark .submit-btn:hover{ box-shadow:0 10px 24px rgba(47,135,255,.25); }
+
+/* A11y */
+.auth-card :where(button,a,input):focus-visible{
+  outline:3px solid rgba(47,135,255,.4);
+  outline-offset:2px; border-radius:8px;
+}

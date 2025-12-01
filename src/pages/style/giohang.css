@@ -1,0 +1,180 @@
+/* ===============================
+   🎁 TRANG GIỎ HÀNG
+================================ */
+.giohang-page {
+  background: #f3f4f6;
+  min-height: 100vh;
+  font-family: "Poppins", sans-serif;
+  color: #1e293b;
+}
+
+/* ===============================
+   📦 KHUNG CHÍNH
+================================ */
+.giohang-container {
+  max-width: 1100px;
+  margin: 40px auto;
+  background: #ffffff;
+  padding: 30px 35px;
+  border-radius: 14px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+}
+
+.giohang-container h1 {
+  font-size: 26px;
+  margin-bottom: 25px;
+  text-align: center;
+  color: #0f172a;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+/* ===============================
+   🛒 KHI GIỎ HÀNG TRỐNG
+================================ */
+.empty-cart {
+  text-align: center;
+  color: #6b7280;
+  font-style: italic;
+  font-size: 16px;
+  margin: 40px 0;
+}
+
+/* ===============================
+   📊 BẢNG SẢN PHẨM
+================================ */
+.cart-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 30px;
+}
+
+.cart-table th {
+  background: #e2e8f0;
+  color: #0f172a;
+  text-align: center;
+  padding: 12px;
+  font-weight: 600;
+  font-size: 15px;
+  border-bottom: 2px solid #cbd5e1;
+}
+
+.cart-table td {
+  text-align: center;
+  padding: 12px;
+  border-bottom: 1px solid #e5e7eb;
+  vertical-align: middle;
+  color: #334155;
+  font-size: 15px;
+}
+
+.cart-table tr:hover td {
+  background: #f9fafb;
+}
+
+.cart-table img {
+  border-radius: 10px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+}
+
+/* ===============================
+   🔢 NÚT TĂNG GIẢM
+================================ */
+.qty-control {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.qty-control button {
+  background: linear-gradient(145deg, #0ea5e9, #0284c7);
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(14, 165, 233, 0.3);
+}
+
+.qty-control button:hover {
+  background: #0284c7;
+}
+
+.qty-control span {
+  min-width: 28px;
+  display: inline-block;
+  text-align: center;
+  font-weight: 600;
+  color: #0f172a;
+  font-size: 15px;
+}
+
+/* ===============================
+   ❌ NÚT XÓA
+================================ */
+.remove-btn {
+  background: #ef4444;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 6px 12px;
+  cursor: pointer;
+  font-weight: 600;
+  box-shadow: 0 2px 6px rgba(239, 68, 68, 0.3);
+}
+
+.remove-btn:hover {
+  background: #dc2626;
+}
+
+/* ===============================
+   💰 TỔNG TIỀN & THANH TOÁN
+================================ */
+.cart-summary {
+  text-align: right;
+  margin-top: 25px;
+  background: #f8fafc;
+  padding: 15px 20px;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+}
+
+.cart-summary h3 {
+  font-size: 20px;
+  margin-bottom: 12px;
+  color: #0f172a;
+  font-weight: 700;
+}
+
+.checkout-btn {
+  background: linear-gradient(145deg, #22c55e, #16a34a);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 30px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(34, 197, 94, 0.3);
+}
+
+.checkout-btn:hover {
+  background: #15803d;
+}
+
+/* ===============================
+   📱 RESPONSIVE
+================================ */
+@media (max-width: 768px) {
+  .cart-table th,
+  .cart-table td {
+    font-size: 13px;
+    padding: 8px;
+  }
+
+  .checkout-btn {
+    width: 100%;
+  }
+}
